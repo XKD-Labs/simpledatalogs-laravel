@@ -12,6 +12,9 @@ use GuzzleHttp\RequestOptions;
  */
 class HttpTransport implements Transport
 {
+    // The package version sent in the User-Agent; bump it with every release (a test checks it against the changelog).
+    public const VERSION = "1.0.1";
+
     // Seconds to open a connection, and for a whole request; a slow ingest never stalls the shipper for long.
     private const CONNECT_TIMEOUT_SECONDS = 3;
     private const REQUEST_TIMEOUT_SECONDS = 10;
@@ -49,7 +52,7 @@ class HttpTransport implements Transport
                     "Authorization" => "Bearer " . $this->ingestKey,
                     "Content-Type" => "application/x-ndjson",
                     "Content-Encoding" => "gzip",
-                    "User-Agent" => "simpledatalogs-laravel/0.2.0",
+                    "User-Agent" => "simpledatalogs-laravel/" . self::VERSION,
                 ],
                 RequestOptions::BODY => gzencode($ndjsonBody),
             ]);
